@@ -1,0 +1,18 @@
+{
+  "status": "frozen_before_v2",
+  "note": "第一版代码、模型和提交文件在 v2 实验期间未修改。",
+  "sha256": {
+    "oil_temperature_forecast.py": "cab4ff2641665ad3fe346542ef134fcb65d35e1a74ac94aae4f68e20f07a51ae",
+    "submission.csv": "e4cb024be4b05bdc9b447c00cd50e0ba57b2fbb6ff50e35a44a19cbe872298e6",
+    "artifacts/gru_a.pt": "69df91e485be98392202b6473680cf913f2d480087b270ddb9c000f0eac47e84",
+    "artifacts/gru_b.pt": "5e6546dd3b3af3badc21b26e79d52ad236700334a775617aa28fe03d6061a89b",
+    "artifacts/linear_lag.npz": "56b5e6ef63b888fa8c71236ff54453aa937ec68f95c32ecadf3183fb69833161"
+  },
+  "reference_metrics": {
+    "local_holdout_mae": 0.651145,
+    "local_holdout_rmse": 0.827271,
+    "official_test_mae": 0.6485,
+    "v2_five_fold_oof_mae_for_v1_gru_b": 0.657295,
+    "v2_five_fold_oof_rmse_for_v1_gru_b": 0.835220
+  }
+}

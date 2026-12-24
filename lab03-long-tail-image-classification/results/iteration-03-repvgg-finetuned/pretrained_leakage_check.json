@@ -1,0 +1,10 @@
+{
+  "exact_pixel_overlap_with_cifar10_train": 0,
+  "near_duplicate_check": {
+    "checked_cifar_train_images": 10000,
+    "min_avg_hash_hamming_mean": 6.828042328042328,
+    "min_avg_hash_hamming_min": 0,
+    "exact_avg_hash_matches": 10,
+    "note": "平均哈希相同不等于像素完全相同；需结合精确哈希和模型表现判断。"
+  }
+}

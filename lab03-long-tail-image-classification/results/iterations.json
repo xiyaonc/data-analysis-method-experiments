@@ -1,0 +1,46 @@
+{
+  "versions": [
+    {
+      "version": "V1",
+      "name": "三模型并行比较（初版）",
+      "idea": "在同一分层 5 折交叉验证协议下比较自定义 CNN、冻结 ImageNet ResNet18 与冻结 ImageNet DenseNet121，使用 Macro-F1 选择正式主干。三种模型均使用每折 3 个 seed 平均预测概率。",
+      "improvement": "建立首个正式基线。自定义 CNN 的 OOF Macro-F1 为 0.4125；ResNet18 为 0.4893，DenseNet121 为 0.4748，最终选择 ResNet18。",
+      "oof_macro_f1": 0.4893,
+      "oof_accuracy": 0.6190,
+      "mean_fold_f1": 0.4791,
+      "std_fold_f1": 0.0621
+    },
+    {
+      "version": "V2",
+      "name": "冻结 ResNet18 优化（5 seed + 250 epochs）",
+      "idea": "保留 V1 的 ImageNet 冻结 ResNet18 特征和 MLP 分类头，将随机 seed 数由 3 增加到 5，把分类头训练轮数由 150 增加到 250，继续使用类别加权交叉熵、AdamW、余弦退火和按验证 Macro-F1 早停。",
+      "improvement": "增加 seed 平均并提高分类头训练充分性，OOF Macro-F1 从 0.4893 提升到 0.4925，折间 F1 标准差由 0.0621 降到 0.0561。",
+      "oof_macro_f1": 0.4925,
+      "oof_accuracy": 0.6190,
+      "mean_fold_f1": 0.4812,
+      "std_fold_f1": 0.0561
+    },
+    {
+      "version": "V3",
+      "name": "CIFAR-10 预训练 RepVGG-A0 微调 + TTA",
+      "idea": "从 ResNet56、ResNet32 与 RepVGG-A0 中筛选 CIFAR-10 预训练骨干；冻结 RepVGG-A0 的 stage0 至 stage2，只微调 stage3、stage4 和 linear 分类头，使用分层学习率、类别加权交叉熵、标签平滑、轻量增强、2 epochs、3 seed 平均与水平翻转 TTA。",
+      "improvement": "以同域预训练和部分层微调替代冻结 ImageNet 特征，OOF Macro-F1 从 0.4925 提升到 0.6602，OOF Accuracy 从 0.6190 提升到 0.7751。",
+      "oof_macro_f1": 0.6602,
+      "oof_accuracy": 0.7751,
+      "mean_fold_f1": 0.6566,
+      "std_fold_f1": 0.0367
+    }
+  ],
+  "direct_pretrained_eval": [
+    {"name": "cifar10_resnet56（零训练直接预测）", "accuracy": 0.5476, "macro_f1": 0.4056},
+    {"name": "cifar10_resnet32（零训练直接预测）", "accuracy": 0.5159, "macro_f1": 0.3980},
+    {"name": "cifar10_repvgg_a0（零训练直接预测）", "accuracy": 0.5661, "macro_f1": 0.4449}
+  ],
+  "failed_or_unused_attempts": [
+    {"name": "水平翻转 TTA（冻结 ResNet18，3 seed）", "oof_macro_f1": 0.4689, "note": "未提升，TTA 在冻结特征头中不稳定。"},
+    {"name": "水平翻转 TTA（冻结 ResNet18，5 seed）", "oof_macro_f1": 0.4805, "note": "仍低于不用 TTA 的 0.4925。"},
+    {"name": "水平翻转特征增强 + TTA（冻结 ResNet18）", "oof_macro_f1": 0.4422, "note": "加倍训练特征后反而下降。"},
+    {"name": "微调 ResNet18 layer4 + 新分类头", "oof_macro_f1": 0.3631, "note": "微调在极小样本上过拟合明显。"},
+    {"name": "CIFAR-10 少数类补充（每类补到 500）", "oof_macro_f1": 0.4442, "note": "课堂数据与 CIFAR-10 存在域差异，直接混入反而下降。"}
+  ]
+}

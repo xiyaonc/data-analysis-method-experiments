@@ -1,0 +1,26 @@
+{
+  "tag": "bigru_w96",
+  "preset": "bigru_w96",
+  "fold": 0,
+  "seed": 2026,
+  "config": {
+    "model": "bigru",
+    "projection": 128,
+    "hidden": 96,
+    "layers": 2,
+    "epochs1": 40,
+    "epochs2": 20,
+    "max_lr": 0.0018,
+    "fine_lr": 0.0004,
+    "wd1": 0.0006,
+    "wd2": 0.0006,
+    "dropout": 0.17
+  },
+  "metrics": {
+    "mse": 0.6993772239548568,
+    "rmse": 0.8362877638437961,
+    "mae": 0.6590284646465457,
+    "bias": -0.02075031790189958
+  },
+  "params": 355618
+}

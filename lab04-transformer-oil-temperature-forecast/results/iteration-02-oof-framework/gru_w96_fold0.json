@@ -1,0 +1,26 @@
+{
+  "tag": "gru_w96_b256_fold0",
+  "preset": "gru_w96",
+  "fold": 0,
+  "seed": 2026,
+  "config": {
+    "model": "wide_gru",
+    "projection": 128,
+    "hidden": 96,
+    "layers": 2,
+    "epochs1": 40,
+    "epochs2": 20,
+    "max_lr": 0.002,
+    "fine_lr": 0.0005,
+    "wd1": 0.0005,
+    "wd2": 0.0005,
+    "dropout": 0.15
+  },
+  "metrics": {
+    "mse": 0.6898137709691228,
+    "rmse": 0.830550282023384,
+    "mae": 0.6539575005362195,
+    "bias": 0.025439256455097745
+  },
+  "params": 151330
+}

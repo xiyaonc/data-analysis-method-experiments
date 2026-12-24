@@ -1,0 +1,104 @@
+{
+  "oof_macro_f1": 0.6266754323883005,
+  "oof_accuracy": 0.7486772486772487,
+  "fold_f1s": [
+    0.7057596333458402,
+    0.5877870405456612,
+    0.6001097851097852,
+    0.5971592442645074,
+    0.6030813237106143
+  ],
+  "mean_fold_f1": 0.6187794053952816,
+  "std_fold_f1": 0.04379155761287071,
+  "classification_report": {
+    "airplane": {
+      "precision": 0.92,
+      "recall": 0.8214285714285714,
+      "f1-score": 0.8679245283018868,
+      "support": 56.0
+    },
+    "automobile": {
+      "precision": 1.0,
+      "recall": 0.83,
+      "f1-score": 0.907103825136612,
+      "support": 100.0
+    },
+    "bird": {
+      "precision": 0.6944444444444444,
+      "recall": 0.5952380952380952,
+      "f1-score": 0.6410256410256411,
+      "support": 42.0
+    },
+    "cat": {
+      "precision": 0.1724137931034483,
+      "recall": 0.5,
+      "f1-score": 0.2564102564102564,
+      "support": 10.0
+    },
+    "deer": {
+      "precision": 0.5555555555555556,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.6666666666666666,
+      "support": 24.0
+    },
+    "dog": {
+      "precision": 0.28,
+      "recall": 0.5384615384615384,
+      "f1-score": 0.3684210526315789,
+      "support": 13.0
+    },
+    "frog": {
+      "precision": 0.4583333333333333,
+      "recall": 0.6111111111111112,
+      "f1-score": 0.5238095238095238,
+      "support": 18.0
+    },
+    "horse": {
+      "precision": 0.42857142857142855,
+      "recall": 0.375,
+      "f1-score": 0.4,
+      "support": 8.0
+    },
+    "ship": {
+      "precision": 0.9841269841269841,
+      "recall": 0.8266666666666667,
+      "f1-score": 0.8985507246376812,
+      "support": 75.0
+    },
+    "truck": {
+      "precision": 0.84,
+      "recall": 0.65625,
+      "f1-score": 0.7368421052631579,
+      "support": 32.0
+    },
+    "accuracy": 0.7486772486772487,
+    "macro avg": {
+      "precision": 0.6333445539135194,
+      "recall": 0.6587489316239316,
+      "f1-score": 0.6266754323883005,
+      "support": 378.0
+    },
+    "weighted avg": {
+      "precision": 0.8247413575902903,
+      "recall": 0.7486772486772487,
+      "f1-score": 0.7756339481872367,
+      "support": 378.0
+    }
+  },
+  "config": {
+    "model": "cifar10_repvgg_a0",
+    "epochs": 2,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "unfrozen": [
+      "stage3",
+      "stage4",
+      "linear"
+    ],
+    "label_smoothing": 0.1,
+    "weight_decay": 0.01
+  }
+}
